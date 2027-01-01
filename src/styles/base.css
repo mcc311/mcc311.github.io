@@ -1,13 +1,20 @@
-:root { color-scheme: light only; --ink: #1d1420;
+:root { color-scheme: light dark; --ink: #1d1420; --focus: #7d1a5e;
+  --sky: #8fd3f4; --sun: #fff3c4; --cloud: #fff; --hill: #79c98f; --field: #4fae77; --glass: rgb(255 255 255 / .55); --window: #fff; --text: #111114;
 --line: #111114;
   --red: #fb3f58; --orange: #ff9d3c; --yellow: #ffe03a; }
+/* Night has its own colours: a moon, stars, and windows that do not glare. --line stays black. */
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #fbf1df; --focus: #ffd98a;
+    --sky: #1b2750; --sun: #ffedb8; --cloud: #35437a; --hill: #2c6a5c; --field: #1c4c46; --glass: rgb(11 17 40 / .5); --window: #262e52; --text: #fbf1df;
+    --red: #e2384f; --orange: #ee8a32; --yellow: #f7cf33; }
+}
 * { box-sizing: border-box; min-width: 0; }
 html[lang=en] [lang=zh-Hant], html[lang=zh-Hant] [lang=en] { display: none; }
-body { margin: 0; background: #8fd3f4; color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 h1, h2, p { margin: 0; }
 h1 i, p i { font-style: normal; display: inline-block; }
 h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 3px solid #7d1a5e; outline-offset: 3px; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
 @media (min-width: 761px) and (min-height: 540px) { body { height: 100vh; height: 100svh; display: flex; flex-direction: column; } }

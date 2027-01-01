@@ -1,13 +1,20 @@
 <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <circle cx="1180" cy="210" r="90" fill="#fff3c4"/>
-  <g fill="#fff"><path class="cloud" d="M850 205a30 30 0 0 1 6-59 46 46 0 0 1 84-16 36 36 0 0 1 56 22 27 27 0 0 1-2 53z"/><path class="cloud slow" d="M1232 292a24 24 0 0 1 5-47 37 37 0 0 1 67-13 29 29 0 0 1 45 18 21 21 0 0 1-2 42z"/><path class="cloud slow" d="M52 372a26 26 0 0 1 5-51 40 40 0 0 1 73-14 31 31 0 0 1 48 19 23 23 0 0 1-2 46z"/></g>
-  <path fill="#79c98f" d="M-900 520q600-60 900 0 300-170 640-40t800-90q500-120 900 60v500H-900z"/>
-  <path fill="#4fae77" d="M-900 700q500-110 900-40 380-130 760-20t680-60q500-60 900 60v320H-900z"/>
+  <g class="night stars"><circle class="twinkle" cx="90" cy="120" r="3"/><circle class="twinkle" cx="790" cy="250" r="2"/><circle cx="905" cy="60" r="3"/><circle cx="1010" cy="150" r="2"/><circle class="twinkle" cx="1085" cy="60" r="2"/><circle cx="1330" cy="110" r="3"/><circle cx="1405" cy="215" r="2"/><circle cx="390" cy="300" r="2"/><circle cx="1020" cy="330" r="2.5"/><circle class="twinkle" cx="620" cy="330" r="2"/><circle cx="-120" cy="140" r="3"/><circle cx="-300" cy="80" r="2"/><circle class="twinkle" cx="-240" cy="260" r="2"/><circle cx="1560" cy="90" r="3"/><circle cx="1700" cy="200" r="2"/><circle class="twinkle" cx="1620" cy="300" r="2"/></g>
+  <circle class="sun" cx="1180" cy="210" r="90"/>
+  <g class="night craters"><circle cx="1150" cy="180" r="20"/><circle cx="1215" cy="222" r="27"/><circle cx="1158" cy="252" r="12"/></g>
+  <g class="clouds"><path class="cloud" d="M850 205a30 30 0 0 1 6-59 46 46 0 0 1 84-16 36 36 0 0 1 56 22 27 27 0 0 1-2 53z"/><path class="cloud slow" d="M1232 292a24 24 0 0 1 5-47 37 37 0 0 1 67-13 29 29 0 0 1 45 18 21 21 0 0 1-2 42z"/><path class="cloud slow" d="M52 372a26 26 0 0 1 5-51 40 40 0 0 1 73-14 31 31 0 0 1 48 19 23 23 0 0 1-2 46z"/></g>
+  <path class="hill" d="M-900 520q600-60 900 0 300-170 640-40t800-90q500-120 900 60v500H-900z"/>
+  <path class="field" d="M-900 700q500-110 900-40 380-130 760-20t680-60q500-60 900 60v320H-900z"/>
 </svg>
 <style is:global>
 /* The desktop behind the windows */
 .land { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; }
+.sun { fill: var(--sun); } .clouds { fill: var(--cloud); } .hill { fill: var(--hill); } .field { fill: var(--field); }
+.night { display: none; } .stars { fill: #fff6dc; } .craters { fill: #ecd394; }
+@media (prefers-color-scheme: dark) { .night { display: block; } }
+.twinkle { animation: twinkle 4s ease-in-out infinite alternate; } .twinkle:nth-child(2n) { animation-duration: 6s; animation-delay: -3s; }
+@keyframes twinkle { to { opacity: .25; } }
 .cloud { animation: drift 46s ease-in-out infinite alternate; } .slow { animation-duration: 70s; animation-direction: alternate-reverse; }
 @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(90px); } }
-@media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cloud, .twinkle { animation: none; } }
 </style>

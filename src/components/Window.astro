@@ -12,7 +12,7 @@ const { href, color } = Astro.props
 
 <style is:global>
 /* Each work is a window */
-.work { display: flex; flex-direction: column; color: var(--line); text-decoration: none; overflow: hidden; border: 3px solid var(--line); border-radius: 16px; background: #fff; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.work { display: flex; flex-direction: column; color: var(--text); text-decoration: none; overflow: hidden; border: 3px solid var(--line); border-radius: 16px; background: var(--window); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 .work:hover { transform: translateY(6px); }
 .work > div:last-child { padding: clamp(14px, 1.4vw, 22px) clamp(20px, 1.9vw, 32px) clamp(20px, 2vw, 30px); }
 .bar { display: flex; gap: 8px; padding: 11px 14px; } .bar i { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; } .bar i + i { background: #febc2e; } .bar i + i + i { background: #28c840; }
@@ -20,7 +20,7 @@ const { href, color } = Astro.props
 .work:hover svg { transform: scale(1.05); }
 .work p { max-width: 25em; margin: 10px 0 6px; font-size: clamp(17px, 1.4vw, 20px); text-wrap: pretty; }
 .work small { font-size: 15px; }
-.work:focus-visible { outline-color: var(--line); border-radius: 16px; }
+.work:focus-visible { outline-color: var(--text); border-radius: 16px; }
 .pic { display: grid; place-items: center; overflow: hidden; padding: clamp(10px, 1.2vw, 20px); background: var(--color); border-block: 3px solid var(--line); }
 .pic > * { width: min(78%, 320px); }
 @media (min-width: 761px) and (min-height: 540px) {

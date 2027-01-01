@@ -1,12 +1,24 @@
 :root { color-scheme: light; --ink: #1d1420;
   /* Cards: one chroma, lightness in equal steps down from the yellow; only the hue is chosen */
-  --c: .15; --l: .906; --step: .15;
-  --yellow: oklch(var(--l) var(--c) 98); --orange: oklch(calc(var(--l) - var(--step)) var(--c) 54); --red: oklch(calc(var(--l) - 2 * var(--step)) var(--c) 17.5); --deep: oklch(calc(var(--l) - 3.3 * var(--step)) calc(var(--c) * .9) 17.5); }
+  --c: .174; --l: .906; --step: .149;
+  --yellow: oklch(var(--l) var(--c) 98); --orange: oklch(calc(var(--l) - var(--step)) var(--c) 58); --red: oklch(calc(var(--l) - 2 * var(--step)) var(--c) 17.5); --deep: oklch(calc(var(--l) - 3.3 * var(--step)) calc(var(--c) * .9) 17.5); }
 * { box-sizing: border-box; min-width: 0; }
 html[lang=en] [lang=zh-Hant], html[lang=zh-Hant] [lang=en] { display: none; }
 body { margin: 0; background: #fbeed9; color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 h1, h2, p { margin: 0; }
-h1 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+/* The letters stand on the cards and hop when touched, or when the dog runs by */
+h1 { position: relative; z-index: 1; width: fit-content; margin: 0 0 -.055em -.04em; font-size: clamp(min(16.5vw, 76px), 12.5vw, 200px); line-height: 1; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; cursor: default; user-select: none; }
+h1 [lang=en] { letter-spacing: -.04em; }
+h1 i { transform-origin: 50% 92%; }
+h1 i.hop { animation: hop .7s; }
+@keyframes hop {
+  0% { transform: none; animation-timing-function: ease-out; }
+  16% { transform: scale(1.1, .84); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  46% { transform: translateY(-.38em) scale(.95, 1.06) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  72% { transform: scale(1.09, .87); animation-timing-function: ease-out; }
+  88% { transform: scale(.98, 1.03); }
+  100% { transform: none; }
+}
 h1 i, .work p i { font-style: normal; display: inline-block; }
 h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
 a { color: inherit; }
@@ -14,9 +26,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 3px solid #7d1a5e; outline-offset: 3px; border-radius: 8px; }
 header, footer { padding-inline: max(4.5vw, 20px); }
 
-header { padding-bottom: clamp(24px, 3vw, 44px); }
-nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; margin-bottom: clamp(8px, 1.6vw, 24px); }
-nav > span { display: flex; align-items: center; gap: 20px; }
+header { position: relative; z-index: 1; overflow-x: clip; }
+nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; margin-bottom: clamp(20px, 3vw, 44px); }
 nav a, nav button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; text-decoration: none; }
 nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -99,12 +110,10 @@ nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text
   96%, 100% { transform: scale(0); }
 }
 
-footer { position: relative; display: flex; justify-content: space-between; align-items: flex-start; height: clamp(180px, 20vw, 250px); padding-top: 26px; overflow: hidden; cursor: pointer; }
-footer > span { min-height: 44px; display: inline-flex; align-items: center; }
-footer > a { z-index: 1; }
+footer { display: flex; justify-content: center; padding-block: 8px; font-size: 15px; }
 
-/* The dog lives down here and runs to wherever you point */
-.walker { position: absolute; left: 0; bottom: 0; width: clamp(150px, 15vw, 200px); will-change: transform; pointer-events: none; }
+/* The dog runs along the top of the cards, to wherever you point */
+.walker { position: absolute; left: 0; bottom: -3px; z-index: 2; width: clamp(92px, 12vw, 190px); will-change: transform; pointer-events: none; }
 .walker svg { display: block; width: 100%; overflow: visible; }
 footer a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
 
@@ -113,7 +122,7 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; text-dec
   .work > svg, .art { width: min(78%, 320px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .work svg, .work svg *, .art, .disc { animation: none; transition: none; }
+  h1 i.hop, .work svg, .work svg *, .art, .disc { animation: none; transition: none; }
   .a { transform: rotate(-14deg); opacity: .55; }
   .b { transform: rotate(-7deg); opacity: .75; }
 }

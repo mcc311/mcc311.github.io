@@ -1,7 +1,10 @@
-:root { color-scheme: light; --ink: #1d1420; }
+:root { color-scheme: light; --ink: #1d1420;
+  /* Cards: one chroma, lightness in equal steps down from the yellow; only the hue is chosen */
+  --c: .15; --l: .906; --step: .15;
+  --yellow: oklch(var(--l) var(--c) 98); --orange: oklch(calc(var(--l) - var(--step)) var(--c) 54); --red: oklch(calc(var(--l) - 2 * var(--step)) var(--c) 17.5); --deep: oklch(calc(var(--l) - 3.3 * var(--step)) calc(var(--c) * .9) 17.5); }
 * { box-sizing: border-box; min-width: 0; }
 html[lang=en] [lang=zh-Hant], html[lang=zh-Hant] [lang=en] { display: none; }
-body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; background: #fbeed9; color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 h1, h2, p { margin: 0; }
 h1 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
 h1 i, .work p i { font-style: normal; display: inline-block; }
@@ -11,8 +14,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 3px solid #7d1a5e; outline-offset: 3px; border-radius: 8px; }
 header, footer { padding-inline: max(4.5vw, 20px); }
 
-header { padding-bottom: clamp(36px, 5vw, 72px); }
-nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; margin-bottom: clamp(20px, 4vw, 56px); }
+header { padding-bottom: clamp(24px, 3vw, 44px); }
+nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; margin-bottom: clamp(8px, 1.6vw, 24px); }
 nav > span { display: flex; align-items: center; gap: 20px; }
 nav a, nav button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; text-decoration: none; }
 nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -24,11 +27,11 @@ nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text
 .work p { max-width: 25em; margin: 10px 0 6px; font-size: clamp(17px, 1.4vw, 20px); text-wrap: pretty; }
 .work small { font-size: 15px; }
 .work:focus-visible { outline-color: #fff; outline-offset: -8px; }
-.oto { background: #db2b4b; color: #111114; }
-.oto path { fill: none; stroke: #960f2e; stroke-width: 27; stroke-linecap: round; stroke-linejoin: round; }
-.keep { background: #ff8b2e; color: #111114; }
+.oto { background: var(--red); color: #111114; }
+.oto path { fill: none; stroke: var(--deep); stroke-width: 27; stroke-linecap: round; stroke-linejoin: round; }
+.keep { background: var(--orange); color: #111114; }
 
-.hum { background: #ffe03a; color: #111114; }
+.hum { background: var(--yellow); color: #111114; }
 .oto:focus-visible, .keep:focus-visible, .hum:focus-visible { outline-color: #111114; }
 
 /* The dog barks in front of a turning record */

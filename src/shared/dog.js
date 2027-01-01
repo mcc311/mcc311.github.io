@@ -1,5 +1,5 @@
 // The dog from the app, drawn with the same lines and the same eight poses
-const Dog = (() => {
+export const Dog = (() => {
   const poses = [[20, .1, .95, -16, 0], [52, 0, .85, 10, 0], [64, .25, .85, -6, 0], [0, 1, 1.15, 14, 1], [-8, 1, 1.3, 28, 1], [0, .7, 1.35, -18, 0], [6, .4, 1.2, 16, 0], [10, .2, 1.05, -18, 0]]
   const quiet = [0, 0, 0, 0, 0], beat = 160
   const EAR = "M330 92C250 92 212 180 226 262C236 306 278 306 300 262C326 220 356 186 358 130C360 104 350 92 330 92Z"

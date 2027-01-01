@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 400" aria-hidden="true"><path class="back" d="M-1120 290q40-22 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V1500H-1120z"/><g class="drop"><path class="edge" d="M200 72v178M200 72c7 38 88 32 73 90M146 196l54 54 54-54"/><path class="in" d="M200 72v178M200 72c7 38 88 32 73 90M146 196l54 54 54-54"/></g><path class="front" d="M-1120 326q40-22 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V1500H-1120z"/></svg>
+<style is:global>
+.drop path { fill: none; stroke: #fff; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; } .drop .edge { stroke: var(--line); stroke-width: 48; }
+.back { fill: #b91e38; animation: flow 7s linear infinite; } .front { fill: #821227; animation: flow 5s linear infinite reverse; }
+@keyframes flow { to { transform: translateX(-160px); } }
+/* The note falls into the sea, floats and sinks */
+.drop { animation: drop 3.6s infinite; }
+@keyframes drop {
+  0% { transform: translateY(-420px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  16% { transform: translateY(20px); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  25% { transform: translateY(-14px); animation-timing-function: ease-in-out; }
+  33%, 84% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  100% { transform: translateY(420px); }
+}
+</style>

@@ -1,0 +1,25 @@
+<div class="art" aria-hidden="true"><i class="disc"></i><svg class="big" viewBox="-20 0 1020 640"></svg></div>
+
+<script>
+import { Dog } from "../shared/dog.js"
+
+const svg = document.querySelector('.art .big'), draw = Dog.make(svg)
+draw(Dog.still ? Dog.loud : Dog.quiet)
+let frame = 0
+const bark = now => { draw(Dog.at(now, true)); frame = requestAnimationFrame(bark) }
+if (!Dog.still) new IntersectionObserver(([seen]) => { cancelAnimationFrame(frame); if (seen.isIntersecting) frame = requestAnimationFrame(bark) }).observe(svg)
+</script>
+
+<style is:global>
+/* The dog barks in front of a turning record */
+.art { position: relative; aspect-ratio: 1; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.work:hover .art { transform: scale(1.05); }
+.disc { position: absolute; left: 11%; top: 11%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(transparent 20deg, rgb(255 255 255 / .2) 42deg, transparent 66deg 196deg, rgb(255 255 255 / .2) 222deg, transparent 248deg), repeating-radial-gradient(circle, #17171b 0 3px, #232329 3.6px 4.6px, #17171b 5.2px); animation: spin 3.6s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.art .big { position: absolute; left: 8%; bottom: 17%; width: 92%; }
+.work:hover .art .big { transform: none; }
+.big .ink { stroke: #111114; } .big .fur path { stroke: #fff; stroke-width: 42; } .big .fur .tail { stroke-width: 30; } .big .fur .skin { fill: #fff; stroke: none; }
+.big .face { fill: #111114; } .big .face path { stroke: #111114; } .big .ear { stroke-width: 50; paint-order: stroke; } .big .brow { stroke-width: 17; } .big .lip { stroke-width: 20; }
+.big .barks { stroke: #111114; stroke-width: 36; } .big .note ellipse { fill: #111114; } .big .note path { stroke: #111114; stroke-width: 34; }
+@media (prefers-reduced-motion: reduce) { .art, .disc { animation: none; transition: none; } }
+</style>

@@ -1,7 +1,7 @@
 :root { color-scheme: light; --ink: #1d1420;
-  /* Cards: HumBarker keeps its own yellow; the others share one chroma and step down evenly from its lightness */
+  /* Cards: one chroma, lightness in equal steps down from the yellow; only the hue is chosen */
   --c: .15; --l: .906; --step: .15;
-  --yellow: #ffe03a; --orange: oklch(calc(var(--l) - var(--step)) var(--c) 54); --red: oklch(calc(var(--l) - 2 * var(--step)) var(--c) 17.5); --deep: oklch(calc(var(--l) - 3.3 * var(--step)) calc(var(--c) * .9) 17.5); }
+  --yellow: oklch(var(--l) var(--c) 98); --orange: oklch(calc(var(--l) - var(--step)) var(--c) 54); --red: oklch(calc(var(--l) - 2 * var(--step)) var(--c) 17.5); --deep: oklch(calc(var(--l) - 3.3 * var(--step)) calc(var(--c) * .9) 17.5); }
 * { box-sizing: border-box; min-width: 0; }
 html[lang=en] [lang=zh-Hant], html[lang=zh-Hant] [lang=en] { display: none; }
 body { margin: 0; background: #fbeed9; color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }
@@ -99,7 +99,13 @@ nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text
   96%, 100% { transform: scale(0); }
 }
 
-footer { display: flex; justify-content: space-between; align-items: center; min-height: 96px; }
+footer { position: relative; display: flex; justify-content: space-between; align-items: flex-start; height: clamp(180px, 20vw, 250px); padding-top: 26px; overflow: hidden; cursor: pointer; }
+footer > span { min-height: 44px; display: inline-flex; align-items: center; }
+footer > a { z-index: 1; }
+
+/* The dog lives down here and runs to wherever you point */
+.walker { position: absolute; left: 0; bottom: 0; width: clamp(150px, 15vw, 200px); will-change: transform; pointer-events: none; }
+.walker svg { display: block; width: 100%; overflow: visible; }
 footer a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
 
 @media (max-width: 760px) {

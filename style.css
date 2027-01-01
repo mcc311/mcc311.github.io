@@ -14,7 +14,7 @@ h1 i.hop { animation: hop .7s; }
 @keyframes hop {
   0% { transform: none; animation-timing-function: ease-out; }
   16% { transform: scale(1.1, .84); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  46% { transform: translateY(-.38em) scale(.95, 1.06) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  46% { transform: translateY(-.27em) scale(.95, 1.06) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
   72% { transform: scale(1.09, .87); animation-timing-function: ease-out; }
   88% { transform: scale(.98, 1.03); }
   100% { transform: none; }
@@ -24,16 +24,20 @@ h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; font-weight: 600; l
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid #7d1a5e; outline-offset: 3px; border-radius: 8px; }
-header, footer { padding-inline: max(4.5vw, 20px); }
+nav, footer { padding-inline: max(4.5vw, 20px); }
 
 header { position: relative; z-index: 1; overflow-x: clip; }
-nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; margin-bottom: clamp(20px, 3vw, 44px); }
+h1 { left: max(4.5vw, 20px); }
+nav { display: flex; justify-content: space-between; align-items: center; min-height: 60px; margin-bottom: clamp(22px, 3.4vw, 52px); background: #f6deb4; }
+nav > span { display: flex; align-items: center; gap: 20px; }
 nav a, nav button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; text-decoration: none; }
 nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .works { display: grid; grid-template-columns: repeat(3, 1fr); }
 .work { display: flex; flex-direction: column; color: #fff; text-decoration: none; overflow: hidden; padding: clamp(12px, 2vw, 32px) max(4.5vw, 20px) clamp(32px, 4vw, 60px); }
-.work svg { display: block; overflow: visible; width: min(100%, 52svh, 520px); margin: 0 auto; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.pic { display: grid; place-items: center; }
+.pic > * { width: min(78%, 320px); }
+.work svg { display: block; overflow: visible; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .work:hover svg { transform: scale(1.05); }
 .work p { max-width: 25em; margin: 10px 0 6px; font-size: clamp(17px, 1.4vw, 20px); text-wrap: pretty; }
 .work small { font-size: 15px; }
@@ -46,7 +50,7 @@ nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text
 .oto:focus-visible, .keep:focus-visible, .hum:focus-visible { outline-color: #111114; }
 
 /* The dog barks in front of a turning record */
-.art { position: relative; width: min(100%, 52svh, 520px); aspect-ratio: 1; margin: 0 auto; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.art { position: relative; aspect-ratio: 1; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .work:hover .art { transform: scale(1.05); }
 .disc { position: absolute; left: 11%; top: 11%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(transparent 20deg, rgb(255 255 255 / .2) 42deg, transparent 66deg 196deg, rgb(255 255 255 / .2) 222deg, transparent 248deg), repeating-radial-gradient(circle, #17171b 0 3px, #232329 3.6px 4.6px, #17171b 5.2px); animation: spin 3.6s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
@@ -119,8 +123,18 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; text-dec
 
 @media (max-width: 760px) {
   .works { grid-template-columns: 1fr; }
-  .work > svg, .art { width: min(78%, 320px); }
+  .wide { display: none !important; }
 }
+/* On a computer everything fits in one screen, and the pictures take the room that is left */
+@media (min-width: 761px) and (min-height: 540px) {
+  body { height: 100vh; height: 100svh; display: flex; flex-direction: column; }
+  main { flex: 1; } .works { height: 100%; }
+  h1 { font-size: min(12.5vw, 24vh, 200px); }
+  .pic { flex: 1; min-height: 0; container-type: size; }
+  .pic > * { width: min(100cqw, 100cqh, 560px); }
+  .work { padding-bottom: clamp(20px, 4vh, 52px); }
+}
+@media (min-width: 761px) { footer { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   h1 i.hop, .work svg, .work svg *, .art, .disc { animation: none; transition: none; }
   .a { transform: rotate(-14deg); opacity: .55; }

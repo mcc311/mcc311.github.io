@@ -25,7 +25,7 @@ nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text
 .work small { font-size: 15px; }
 .work:focus-visible { outline-color: #fff; outline-offset: -8px; }
 .oto { background: #db2b4b; color: #111114; }
-.oto path { fill: none; stroke: #111114; stroke-width: 27; stroke-linecap: round; stroke-linejoin: round; }
+.oto path { fill: none; stroke: #960f2e; stroke-width: 27; stroke-linecap: round; stroke-linejoin: round; }
 .keep { background: #ff8b2e; color: #111114; }
 
 .hum { background: #ffe03a; color: #111114; }

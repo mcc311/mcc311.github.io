@@ -24,12 +24,12 @@ nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text
 .work p { max-width: 25em; margin: 10px 0 6px; font-size: clamp(17px, 1.4vw, 20px); text-wrap: pretty; }
 .work small { font-size: 15px; }
 .work:focus-visible { outline-color: #fff; outline-offset: -8px; }
-.oto { background: #db2b4b; }
-.oto path { fill: none; stroke: #fff; stroke-width: 27; stroke-linecap: round; stroke-linejoin: round; }
+.oto { background: #db2b4b; color: #111114; }
+.oto path { fill: none; stroke: #111114; stroke-width: 27; stroke-linecap: round; stroke-linejoin: round; }
 .keep { background: #ff8b2e; color: #111114; }
 
 .hum { background: #ffe03a; color: #111114; }
-.keep:focus-visible, .hum:focus-visible { outline-color: #111114; }
+.oto:focus-visible, .keep:focus-visible, .hum:focus-visible { outline-color: #111114; }
 
 /* The dog barks in front of a turning record */
 .art { position: relative; width: min(100%, 52svh, 520px); aspect-ratio: 1; margin: 0 auto; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }

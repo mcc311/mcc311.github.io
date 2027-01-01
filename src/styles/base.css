@@ -1,4 +1,4 @@
-:root { color-scheme: light; --ink: #1d1420;
+:root { color-scheme: light only; --ink: #1d1420;
 --line: #111114;
   --red: #fb3f58; --orange: #ff9d3c; --yellow: #ffe03a; }
 * { box-sizing: border-box; min-width: 0; }

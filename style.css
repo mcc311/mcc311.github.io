@@ -1,7 +1,7 @@
 :root { color-scheme: light; --ink: #1d1420;
-  /* Cards: one chroma, lightness in equal steps down from the yellow; only the hue is chosen */
+  /* Cards: HumBarker keeps its own yellow; the others share one chroma and step down evenly from its lightness */
   --c: .15; --l: .906; --step: .15;
-  --yellow: oklch(var(--l) var(--c) 98); --orange: oklch(calc(var(--l) - var(--step)) var(--c) 54); --red: oklch(calc(var(--l) - 2 * var(--step)) var(--c) 17.5); --deep: oklch(calc(var(--l) - 3.3 * var(--step)) calc(var(--c) * .9) 17.5); }
+  --yellow: #ffe03a; --orange: oklch(calc(var(--l) - var(--step)) var(--c) 54); --red: oklch(calc(var(--l) - 2 * var(--step)) var(--c) 17.5); --deep: oklch(calc(var(--l) - 3.3 * var(--step)) calc(var(--c) * .9) 17.5); }
 * { box-sizing: border-box; min-width: 0; }
 html[lang=en] [lang=zh-Hant], html[lang=zh-Hant] [lang=en] { display: none; }
 body { margin: 0; background: #fbeed9; color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }

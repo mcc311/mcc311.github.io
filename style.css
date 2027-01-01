@@ -27,14 +27,12 @@ h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; font-weight: 600; l
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid #7d1a5e; outline-offset: 3px; border-radius: 8px; }
-nav, footer { padding-inline: max(4.5vw, 20px); }
-
 header { position: relative; z-index: 1; overflow-x: clip; }
 h1 { left: max(4.5vw, 20px); }
-nav { display: flex; justify-content: space-between; align-items: center; min-height: 46px; margin-bottom: clamp(22px, 3.4vw, 52px); background: rgb(255 255 255 / .55); }
-nav > span { display: flex; align-items: center; gap: 20px; }
-nav a, nav button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; text-decoration: none; }
-nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+nav { --gap: 16px; display: flex; align-items: center; gap: var(--gap); min-height: 38px; padding-inline: 20px; font-size: 15px; margin-bottom: clamp(22px, 3.4vw, 52px); background: rgb(255 255 255 / .55); }
+nav b { margin-right: auto; } .clock i { font-style: normal; } nav .search { display: none; } nav svg { display: block; } nav a svg { width: 18px; fill: currentColor; }
+nav a, nav button { min-height: 38px; display: inline-flex; align-items: center; padding: 0; text-decoration: none; }
+nav button:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.6vw, 40px); padding: 0 max(4.5vw, 20px) clamp(28px, 3.4vw, 52px); }
 /* Each work is a window */
@@ -112,16 +110,21 @@ nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text
   96%, 100% { transform: scale(0); }
 }
 
-footer { display: flex; justify-content: center; padding-block: 8px; font-size: 15px; }
 
 /* The dog runs along the top of the cards, to wherever you point */
 .walker { position: absolute; left: 0; bottom: -3px; z-index: 2; width: clamp(92px, 12vw, 190px); will-change: transform; pointer-events: none; }
 .walker svg { display: block; width: 100%; overflow: visible; }
-footer a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+/* shared: menubar.css */
+/* The right end of a Mac menu bar. It grows with the letters; --gap is the room between two icons. */
+.status { display: flex; align-items: center; gap: var(--gap, 1.2em); white-space: nowrap; line-height: 1; }
+.status svg { flex: none; width: 1.38em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.status .battery { width: 1.85em; stroke-width: 1.2; } .status .search { width: 1.08em; }
+.status .level { fill: currentColor; stroke: none; } .status .clock { font-weight: 500; font-variant-numeric: tabular-nums; }
+/* end shared */
 
 @media (max-width: 760px) {
   .works { grid-template-columns: 1fr; row-gap: 74px; }
-  .wide { display: none !important; }
+  nav { --gap: 12px; } nav, nav a, nav button { min-height: 46px; } .clock i { display: none; }
 }
 /* On a computer everything fits in one screen, and the pictures take the room that is left */
 @media (min-width: 761px) and (min-height: 540px) {
@@ -132,7 +135,6 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; text-dec
   .pic { min-height: 0; container-type: size; }
   .pic > * { width: min(100cqw, 100cqh, 560px); }
 }
-@media (min-width: 761px) { footer { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   h1 i.hop, .work svg, .work svg *, .art, .disc, .cloud { animation: none; transition: none; }
   .a { transform: rotate(-14deg); opacity: .55; }

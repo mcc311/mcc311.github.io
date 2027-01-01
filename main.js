@@ -3,7 +3,20 @@
   document.getElementById('lang').onclick = () => {
     root.lang = root.lang === 'en' ? 'zh-Hant' : 'en'
     try { localStorage.lang = root.lang } catch {}
+    tell()
   }
+
+  // The date and the time, as a Mac tells them
+  const clock = document.querySelector('.clock'), date = document.createElement('i')
+  let timer
+  function tell() {
+    const now = new Date(), part = options => now.toLocaleString(root.lang === 'en' ? 'en-US' : 'zh-TW', options)
+    const words = [part({ month: 'short', day: 'numeric' }), part({ weekday: 'short' })]
+    date.textContent = (root.lang === 'en' ? words.reverse() : words).join(' ') + '\u2002'
+    clock.replaceChildren(date, now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0'))
+    clearTimeout(timer); timer = setTimeout(tell, 60000 - now % 60000)
+  }
+  tell()
 }
 
 {

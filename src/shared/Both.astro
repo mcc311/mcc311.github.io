@@ -1,5 +1,6 @@
 ---
-// The same words in both languages; the page shows the one that was chosen
-const { zh, en } = Astro.props
+// The same words in both languages; the page shows the one that was chosen.
+// A page that is in one language only sets Astro.locals.lang. Words with markup go in the slots "zh" and "en".
+const { zh, en } = Astro.props, only = Astro.locals.lang
 ---
-<span lang="zh-Hant">{zh}</span><span lang="en">{en}</span>
+{only !== "en" && <span lang="zh-Hant">{zh}<slot name="zh" /></span>}{only !== "zh-Hant" && <span lang="en">{en}<slot name="en" /></span>}

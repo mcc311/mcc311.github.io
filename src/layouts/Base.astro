@@ -3,6 +3,8 @@
 import "../styles/base.css"
 import Landscape from "../components/Landscape.astro"
 const { title, description, image } = Astro.props
+// The name search engines show for this site, and who makes it
+const data = { "@context": "https://schema.org", "@type": "WebSite", name: "mcc311", url: Astro.site, inLanguage: ["zh-Hant", "en"], author: { "@type": "Person", name: "mcc311", url: Astro.site, sameAs: "https://github.com/mcc311" } }
 ---
 <!DOCTYPE html>
 <html lang="zh-Hant">
@@ -12,6 +14,8 @@ const { title, description, image } = Astro.props
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mcc311">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={Astro.site}>
@@ -20,6 +24,7 @@ const { title, description, image } = Astro.props
 <link rel="icon" href="/icon.png" sizes="96x96">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
 <script is:inline>
 {
   let saved; try { saved = localStorage.lang } catch {}
